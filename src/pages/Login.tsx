@@ -217,7 +217,7 @@ export default function Login() {
               <p className="mt-2 text-sm text-slate-500">
                 {showForgotPassword
                   ? 'Enter your email and we will send you a recovery link.'
-                  : 'Sign in to continue into Intermobs.'}
+                  : 'Sign in to continue to the EFA Safety & Security Portal.'}
               </p>
 
             </div>

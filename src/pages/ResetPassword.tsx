@@ -33,7 +33,9 @@ export default function ResetPassword() {
     try {
       await updatePassword(password);
       setSuccessMessage('Your password has been updated successfully. Redirecting to login...');
-      setTimeout(() => navigate('/login', { replace: true }), 1800);
+      setTimeout(() => {
+        window.location.href = 'https://efa-matches-safety-security.netlify.app/login';
+      }, 1800);
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Unable to update password. Please request a new reset link.';
       setError(message || 'Unable to update password. Please request a new reset link.');

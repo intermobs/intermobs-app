@@ -69,7 +69,7 @@ export default function DashboardHeader({
     try {
       await signOut();
       if (onLogout) onLogout();
-      navigate('/login');
+      window.location.replace('https://efa-matches-safety-security.netlify.app/login');
     } catch (error) {
       console.error('Logout failed:', error);
     }
