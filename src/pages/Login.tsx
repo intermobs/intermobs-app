@@ -74,7 +74,7 @@ export default function Login() {
           <div>
             <div className="mb-10 flex items-center gap-3">
               <div className="flex h-12 w-12 items-center justify-center rounded-xl !bg-white shadow-lg">
-                <img src="/efa_logo.png" alt="EFA logo" className="h-11 w-11" />
+                <img src="/inter_logo.png" alt="EFA logo" className="h-11 w-11" />
               </div>
               <span className="text-sm font-semibold uppercase tracking-[0.18em] text-blue-100">Intermobs Group</span>
             </div>
