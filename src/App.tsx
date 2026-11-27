@@ -24,8 +24,8 @@ function SplashScreen() {
           <span className="splash-ring splash-ring-inner" />
           <img src="/inter_logo.png" alt="Intermobs" />
         </div>
-        <p className="splash-kicker">e-Sigwaca</p>
-        <h1>Safety &amp; Security Portal</h1>
+        <p className="splash-kicker">Intermobs</p>
+        <h1>Intermobs Portal</h1>
         <div className="splash-loader" aria-hidden="true">
           <span />
         </div>
