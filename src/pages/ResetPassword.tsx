@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, FileText, Lock, LogIn, ShieldCheck } from 'lucide-react';
-import { updatePassword } from '../lib/supabase';
+import { signOut, updatePassword } from '../lib/supabase';
 
 export default function ResetPassword() {
   const [password, setPassword] = useState('');
@@ -32,6 +32,14 @@ export default function ResetPassword() {
 
     try {
       await updatePassword(password);
+      try {
+        await signOut();
+      } catch (err: unknown) {
+        const message = err instanceof Error ? err.message : 'Please return to sign in manually.';
+        setError(`Your password was updated, but sign out failed. ${message}`);
+        return;
+      }
+
       setSuccessMessage('Your password has been updated successfully. Redirecting to login...');
       setTimeout(() => navigate('/login', { replace: true }), 1800);
     } catch (err: unknown) {
@@ -48,7 +56,7 @@ export default function ResetPassword() {
         <div className="absolute -right-24 -top-24 h-64 w-64 rounded-full border-[28px] border-blue-800/50" />
         <div className="absolute -bottom-28 -left-20 h-56 w-56 rounded-full border-[24px] border-cyan-500/20" />
 
-        <section className="relative flex min-h-[430px] flex-col justify-between px-6 py-8 text-white sm:px-10 sm:py-12 lg:min-h-[620px] lg:px-12">
+        <section className="relative hidden flex-col justify-between px-6 py-8 text-white sm:flex sm:px-10 sm:py-12 lg:min-h-[620px] lg:px-12">
           <div>
             <div className="mb-10 flex items-center gap-3">
               <div className="flex h-12 w-12 items-center justify-center rounded-xl !bg-white shadow-lg">
@@ -74,7 +82,7 @@ export default function ResetPassword() {
           </div>
         </section>
 
-        <section className="relative z-10 flex items-center rounded-2xl !bg-white px-6 py-10 sm:px-12 sm:py-14 lg:min-h-[600px]">
+        <section className="relative z-10 flex min-h-[420px] items-center rounded-2xl !bg-white px-6 py-10 sm:px-12 sm:py-14 lg:min-h-[600px]">
           <div className="mx-auto w-full max-w-[400px]">
             <div className="mb-8 text-center">
               <h2 className="text-2xl font-bold text-gray-900">Create new password</h2>
