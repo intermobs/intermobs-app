@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, FileText, Lock, LogIn, ShieldCheck } from 'lucide-react';
-import { signOut, updatePassword } from '../lib/supabase';
+import { updatePassword } from '../lib/supabase';
 
 export default function ResetPassword() {
   const [password, setPassword] = useState('');
@@ -32,14 +32,6 @@ export default function ResetPassword() {
 
     try {
       await updatePassword(password);
-      try {
-        await signOut();
-      } catch (err: unknown) {
-        const message = err instanceof Error ? err.message : 'Please return to sign in manually.';
-        setError(`Your password was updated, but sign out failed. ${message}`);
-        return;
-      }
-
       setSuccessMessage('Your password has been updated successfully. Redirecting to login...');
       setTimeout(() => navigate('/login', { replace: true }), 1800);
     } catch (err: unknown) {
