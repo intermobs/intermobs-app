@@ -1,444 +1,224 @@
-
-import { useState, type FormEvent } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import {
-  Eye,
-  EyeOff,
-  Lock,
-  LogIn,
-  Mail,
-  Orbit,
-  Sparkles,
-  ArrowLeft,
-} from 'lucide-react';
-
-import { supabase } from '../lib/supabase';
+import { requestPasswordReset, supabase } from '../lib/supabase';
+import { Eye, EyeOff, FileText, Lock, LogIn, Mail, ShieldCheck } from 'lucide-react';
 
 export default function Login() {
-  // Form states
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-
-  // UI states
   const [showPass, setShowPass] = useState(false);
   const [showForgotPassword, setShowForgotPassword] = useState(false);
-
-  // Loading states
   const [isLoading, setIsLoading] = useState(false);
   const [isResetting, setIsResetting] = useState(false);
-
-  // Feedback states
   const [error, setError] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
-
   const navigate = useNavigate();
 
-  // Clear previous messages
-  const clearMessages = () => {
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoading(true);
     setError('');
     setSuccessMessage('');
-  };
-
-  // LOGIN
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-
-    clearMessages();
-
-    const trimmedEmail = email.trim();
-
-    if (!trimmedEmail || !password) {
-      setError('Please enter your email address and password.');
-      return;
-    }
-
-    setIsLoading(true);
 
     try {
-      const { data, error: authError } =
-        await supabase.auth.signInWithPassword({
-          email: trimmedEmail,
-          password,
-        });
+      const { data, error: authError } = await supabase.auth.signInWithPassword({
+        email: email.trim(),
+        password,
+      });
 
       if (authError) throw authError;
 
       if (data.user) {
-        navigate('/dashboard', { replace: true });
-      } else {
-        setError('Unable to complete login. Please try again.');
+        navigate('/dashboard');
       }
     } catch (err: unknown) {
-      const message =
-        err instanceof Error
-          ? err.message
-          : 'Login failed. Please check your credentials.';
-
-      setError(message);
+      const message = err instanceof Error ? err.message : 'Login failed. Please check your credentials.';
+      setError(message || 'Login failed. Please check your credentials.');
     } finally {
       setIsLoading(false);
     }
   };
 
-  // FORGOT PASSWORD
   const handlePasswordReset = async () => {
-    clearMessages();
-
     const trimmedEmail = email.trim();
 
     if (!trimmedEmail) {
-      setError('Please enter your email address to receive a recovery link.');
+      setError('Enter your email address to receive a password reset link.');
+      setSuccessMessage('');
       return;
     }
 
     setIsResetting(true);
+    setError('');
+    setSuccessMessage('');
 
     try {
-      const { error: resetError } =
-        await supabase.auth.resetPasswordForEmail(trimmedEmail, {
-          redirectTo: `${window.location.origin}/reset-password`,
-        });
-
-      if (resetError) throw resetError;
-
-      setSuccessMessage(
-        'If an account exists for this email, a password recovery link will be sent. Please check your inbox and spam folder.'
-      );
+      await requestPasswordReset(trimmedEmail, `${window.location.origin}/reset-password`);
+      setSuccessMessage('A password reset link has been sent to your email.');
+      setShowForgotPassword(false);
     } catch (err: unknown) {
-      const message =
-        err instanceof Error
-          ? err.message
-          : 'Unable to send the recovery link. Please try again.';
-
-      setError(message);
+      const message = err instanceof Error ? err.message : 'Unable to send reset link. Please try again.';
+      setError(message || 'Unable to send reset link. Please try again.');
     } finally {
       setIsResetting(false);
     }
   };
 
-  // SWITCH TO FORGOT PASSWORD
-  const openForgotPassword = () => {
-    clearMessages();
-    setShowForgotPassword(true);
-  };
-
-  // RETURN TO LOGIN
-  const backToLogin = () => {
-    clearMessages();
-    setShowForgotPassword(false);
-  };
-
   return (
-    <div className="relative flex min-h-screen w-screen items-center justify-center overflow-hidden bg-[#05070d] px-4 py-10 text-white">
+    <div className="flex min-h-screen w-screen items-center justify-center !bg-slate-100 p-4 sm:p-6">
+      <div className="relative w-full max-w-5xl overflow-hidden rounded-3xl !bg-blue-950 p-2 shadow-2xl sm:p-3 lg:grid lg:grid-cols-[1.05fr_0.95fr] lg:gap-2">
+        <div className="absolute -right-24 -top-24 h-64 w-64 rounded-full border-[28px] border-blue-800/50" />
+        <div className="absolute -bottom-28 -left-20 h-56 w-56 rounded-full border-[24px] border-cyan-500/20" />
 
-      {/* BACKGROUND */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-
-        <div className="absolute -left-40 top-10 h-[450px] w-[450px] rounded-full bg-cyan-500/10 blur-[140px]" />
-
-        <div className="absolute -right-40 bottom-0 h-[500px] w-[500px] rounded-full bg-violet-600/10 blur-[150px]" />
-
-        <div
-          className="absolute inset-0 opacity-[0.12]"
-          style={{
-            backgroundImage: `
-              linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px),
-              linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px)
-            `,
-            backgroundSize: '60px 60px',
-          }}
-        />
-
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(circle at center, transparent 0%, rgba(5,7,13,0.45) 55%, #05070d 100%)',
-          }}
-        />
-
-        <div className="absolute left-[15%] top-[25%] h-1.5 w-1.5 animate-pulse rounded-full bg-cyan-400 shadow-[0_0_20px_#22d3ee]" />
-
-        <div className="absolute right-[18%] top-[30%] h-1.5 w-1.5 animate-pulse rounded-full bg-violet-400 shadow-[0_0_20px_#a78bfa]" />
-
-        <div className="absolute bottom-[22%] left-[25%] h-1.5 w-1.5 animate-pulse rounded-full bg-blue-400 shadow-[0_0_20px_#60a5fa]" />
-
-      </div>
-
-      {/* MAIN CONTENT */}
-      <div className="relative z-10 w-full max-w-[420px]">
-
-        {/* BRANDING */}
-        <Link
-          to="/"
-          className="mb-8 flex items-center justify-center gap-3"
-        >
-          <div className="relative flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-400/20 bg-cyan-400/10">
-
-            <Orbit size={23} className="text-cyan-300" />
-
-            <div className="absolute inset-0 rounded-xl bg-cyan-400/10 blur-xl" />
-
-          </div>
-
+        <section className="relative hidden flex-col justify-between px-6 py-8 text-white sm:flex sm:px-10 sm:py-12 lg:min-h-[620px] lg:px-12">
           <div>
-            <div className="text-xl font-bold tracking-tight">
-              Inter<span className="text-cyan-400">mobs</span>
+            <div className="mb-10 flex items-center gap-3">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl !bg-white shadow-lg">
+                <img src="/efa_logo.png" alt="EFA logo" className="h-11 w-11" />
+              </div>
+              <span className="text-sm font-semibold uppercase tracking-[0.18em] text-blue-100">Intermobs Group</span>
             </div>
-
-            <div className="text-[9px] uppercase tracking-[0.3em] text-slate-500">
-              Digital Culture
+            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-cyan-300">Portals Routes</p>
+            <h1 className="max-w-md text-3xl font-bold leading-tight sm:text-4xl">One secure place for Accessing Portals.</h1>
+            <p className="mt-5 max-w-md text-base leading-7 text-blue-100">
+              Coordinate operations, record data, and keep your team aligned with clear, timely reporting.
+            </p>
+          </div>
+          <div className="relative mt-12 grid gap-4 text-sm text-blue-100 sm:grid-cols-2 lg:mt-8">
+            <div className="flex items-start gap-3">
+              <ShieldCheck className="mt-0.5 shrink-0 text-cyan-300" size={20} />
+              <span>Secure access for authorized personel</span>
+            </div>
+            <div className="flex items-start gap-3">
+              <FileText className="mt-0.5 shrink-0 text-cyan-300" size={20} />
+              <span>Simplified reporting</span>
             </div>
           </div>
-        </Link>
+        </section>
 
-        {/* LOGIN CARD */}
-        <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.035] p-7 shadow-2xl backdrop-blur-2xl sm:p-8">
-
-          <div className="absolute -right-20 -top-20 h-40 w-40 rounded-full bg-cyan-400/10 blur-3xl" />
-
-          <div className="relative">
-
-            {/* HEADING */}
+        <section className="relative z-10 flex min-h-[420px] items-center rounded-2xl !bg-white px-6 py-10 sm:px-12 sm:py-14 lg:min-h-[600px]">
+          <div className="mx-auto w-full max-w-[400px]">
             <div className="mb-8 text-center">
-
-              <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan-400/20 bg-cyan-400/10">
-
-                <Sparkles size={25} className="text-cyan-300" />
-
-              </div>
-
-              <h2 className="text-2xl font-bold tracking-tight text-white">
-                {showForgotPassword
-                  ? 'Reset your password'
-                  : 'Welcome back'}
+              <h2 className="text-2xl font-bold text-gray-900">
+                {showForgotPassword ? 'Reset password' : 'Welcome'}
               </h2>
-
-              <p className="mt-2 text-sm text-slate-500">
-                {showForgotPassword
-                  ? 'Enter your email and we will send you a recovery link.'
-                  : 'Sign in to continue into Intermobs.'}
+              <p className="text-sm text-gray-500">
+                {showForgotPassword ? 'Enter your email to receive a recovery link' : 'Sign in to access your Reports'}
               </p>
-
             </div>
 
-            {/* ERROR MESSAGE */}
             {error && (
-              <div
-                role="alert"
-                className="mb-5 rounded-xl border border-red-400/20 bg-red-400/10 p-3 text-center text-sm font-medium text-red-300"
-              >
+              <div className="mb-4 rounded-lg border border-red-200 !bg-red-50 p-3 text-center text-sm font-medium text-red-600">
                 {error}
               </div>
             )}
-
-            {/* SUCCESS MESSAGE */}
             {successMessage && (
-              <div
-                role="status"
-                className="mb-5 rounded-xl border border-emerald-400/20 bg-emerald-400/10 p-3 text-center text-sm font-medium text-emerald-300"
-              >
+              <div className="mb-4 rounded-lg border border-emerald-200 !bg-emerald-50 p-3 text-center text-sm font-medium text-emerald-700">
                 {successMessage}
               </div>
             )}
 
-            {/* FORGOT PASSWORD FORM */}
             {showForgotPassword ? (
-
               <div className="space-y-4">
-
                 <div className="relative">
-
-                  <Mail className="absolute left-3.5 top-3.5 h-5 w-5 text-slate-500" />
-
+                  <Mail className="absolute left-3 top-3.5 h-5 w-5 text-gray-400" />
                   <input
                     type="email"
-                    placeholder="Email address"
+                    placeholder="Email Address"
                     value={email}
                     required
-                    autoComplete="email"
-                    onChange={(e) => {
-                      setEmail(e.target.value);
-                      clearMessages();
-                    }}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter') {
-                        e.preventDefault();
-                        void handlePasswordReset();
-                      }
-                    }}
-                    className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-3.5 pl-11 pr-4 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-cyan-400/40 focus:bg-white/[0.06] focus:ring-2 focus:ring-cyan-400/10"
+                    className="w-full rounded-xl border border-gray-200 !bg-gray-50 py-3 pl-11 pr-4 text-black outline-none transition focus:ring-2 focus:ring-blue-500"
+                    onChange={(e) => setEmail(e.target.value)}
                   />
-
                 </div>
 
                 <button
                   type="button"
                   onClick={handlePasswordReset}
-                  disabled={isResetting || !email.trim()}
-                  className="group flex w-full items-center justify-center gap-2 rounded-xl bg-white py-3.5 font-semibold text-black shadow-lg transition duration-300 hover:bg-cyan-300 disabled:cursor-not-allowed disabled:opacity-50"
+                  disabled={isResetting}
+                  className="flex w-full items-center justify-center gap-2 rounded-xl !bg-blue-600 py-3 font-semibold text-white shadow-md transition duration-200 hover:!bg-blue-700 disabled:cursor-not-allowed disabled:opacity-70"
                 >
-                  {isResetting ? (
-                    'Sending recovery link...'
-                  ) : (
-                    <>
-                      <Mail size={19} />
-                      <span>Send recovery link</span>
-                      <span className="transition-transform group-hover:translate-x-1">
-                        →
-                      </span>
-                    </>
-                  )}
+                  {isResetting ? 'Sending recovery link...' : 'Send recovery link'}
                 </button>
 
                 <button
                   type="button"
-                  onClick={backToLogin}
-                  disabled={isResetting}
-                  className="flex w-full items-center justify-center gap-2 py-2 text-sm font-medium text-slate-400 transition hover:text-cyan-300"
+                  onClick={() => {
+                    setShowForgotPassword(false);
+                    setError('');
+                    setSuccessMessage('');
+                  }}
+                  className="w-full text-center text-sm font-medium text-blue-600 transition hover:text-blue-700 hover:underline"
                 >
-                  <ArrowLeft size={16} />
                   Back to login
                 </button>
-
               </div>
-
             ) : (
-
-              /* NORMAL LOGIN FORM */
               <form onSubmit={handleSubmit} className="space-y-4">
-
-                {/* EMAIL */}
                 <div className="relative">
-
-                  <Mail className="absolute left-3.5 top-3.5 h-5 w-5 text-slate-500" />
-
+                  <Mail className="absolute left-3 top-3.5 h-5 w-5 text-gray-400" />
                   <input
                     type="email"
-                    placeholder="Email address"
+                    placeholder="Email Address"
                     value={email}
                     required
-                    autoComplete="email"
-                    onChange={(e) => {
-                      setEmail(e.target.value);
-                      clearMessages();
-                    }}
-                    className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-3.5 pl-11 pr-4 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-cyan-400/40 focus:bg-white/[0.06] focus:ring-2 focus:ring-cyan-400/10"
+                    className="w-full rounded-xl border border-gray-200 !bg-gray-50 py-3 pl-11 pr-4 text-black outline-none transition focus:ring-2 focus:ring-blue-500"
+                    onChange={(e) => setEmail(e.target.value)}
                   />
-
                 </div>
 
-                {/* PASSWORD */}
                 <div className="relative">
-
-                  <Lock className="absolute left-3.5 top-3.5 h-5 w-5 text-slate-500" />
-
+                  <Lock className="absolute left-3 top-3.5 h-5 w-5 text-gray-400" />
                   <input
                     type={showPass ? 'text' : 'password'}
                     placeholder="Password"
                     value={password}
                     required
-                    autoComplete="current-password"
-                    onChange={(e) => {
-                      setPassword(e.target.value);
-                      clearMessages();
-                    }}
-                    className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-3.5 pl-11 pr-12 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-cyan-400/40 focus:bg-white/[0.06] focus:ring-2 focus:ring-cyan-400/10"
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="w-full rounded-xl border border-gray-200 !bg-gray-50 py-3 pl-11 pr-12 text-black outline-none transition focus:ring-2 focus:ring-blue-500"
                   />
-
                   <button
                     type="button"
                     onClick={() => setShowPass(!showPass)}
-                    className="absolute right-0 top-0 flex h-full items-center px-4 text-slate-500 transition hover:text-slate-200"
-                    aria-label={showPass ? 'Hide password' : 'Show password'}
+                    className="absolute right-0 top-0 flex h-full items-center justify-center px-4 text-gray-400 hover:text-gray-600"
                   >
-                    {showPass ? (
-                      <EyeOff size={19} />
-                    ) : (
-                      <Eye size={19} />
-                    )}
+                    {showPass ? <EyeOff size={20} /> : <Eye size={20} />}
                   </button>
-
                 </div>
 
-                {/* FORGOT PASSWORD */}
-                <div className="flex items-center justify-end">
-
+                <div className="flex items-center justify-between gap-3 text-sm">
                   <button
                     type="button"
-                    onClick={openForgotPassword}
-                    className="text-sm font-medium text-cyan-400 transition hover:text-cyan-300 hover:underline"
+                    onClick={() => {
+                      setShowForgotPassword(true);
+                      setError('');
+                      setSuccessMessage('');
+                    }}
+                    className="font-medium text-blue-600 transition hover:text-blue-700 hover:underline"
                   >
                     Forgot password?
                   </button>
-
                 </div>
 
-                {/* LOGIN BUTTON */}
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="group mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-white py-3.5 font-semibold text-black shadow-lg transition duration-300 hover:bg-cyan-300 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl !bg-blue-600 py-3 font-semibold text-white shadow-md transition duration-200 hover:!bg-blue-700"
                 >
-                  {isLoading ? (
-                    'Signing in...'
-                  ) : (
-                    <>
-                      <LogIn size={19} />
-                      <span>Sign In</span>
-                      <span className="transition-transform group-hover:translate-x-1">
-                        →
-                      </span>
-                    </>
-                  )}
+                  {isLoading ? 'Signing in...' : <><LogIn size={20} /><span>Log In</span></>}
                 </button>
-
               </form>
             )}
 
-            {/* DIVIDER */}
-            <div className="my-7 flex items-center gap-3">
-
-              <div className="h-px flex-1 bg-white/[0.07]" />
-
-              <span className="text-[10px] uppercase tracking-[0.2em] text-slate-600">
-                Intermobs
-              </span>
-
-              <div className="h-px flex-1 bg-white/[0.07]" />
-
-            </div>
-
-            {/* REGISTER LINK */}
             {!showForgotPassword && (
-              <div className="text-center text-sm">
-
-                <p className="text-slate-500">
-                  Don't have an account?{' '}
-
-                  <Link
-                    to="/register"
-                    className="font-semibold text-cyan-400 transition hover:text-cyan-300 hover:underline"
-                  >
-                    Create one
-                  </Link>
+              <div className="mt-6 text-center text-sm">
+                <p className="text-gray-500">
+                  Don&apos;t have an account? <Link to="/register" className="font-semibold text-blue-600 hover:underline">Sign up</Link>
                 </p>
-
               </div>
             )}
-
           </div>
-        </div>
-
-        {/* FOOTER */}
-        <div className="mt-6 flex items-center justify-center gap-2 text-[10px] uppercase tracking-[0.2em] text-slate-700">
-
-          <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
-
-          Powering the Future of Digital Culture
-
-        </div>
-
+        </section>
       </div>
     </div>
   );
