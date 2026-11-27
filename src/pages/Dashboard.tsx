@@ -221,7 +221,7 @@ export default function Dashboard() {
         const user = await getCurrentUser();
         if (!user) {
           setLoading(false);
-          window.location.replace('https://efa-matches-safety-security.netlify.app/login');
+          navigate('/login');
           return;
         }
         setCurrentUser(user);
@@ -489,7 +489,7 @@ export default function Dashboard() {
         userRole={userProfile?.role || 'user'}
         userRegion={userProfile?.region || ''}
         notifications={notifications}
-        onLogout={() => window.location.replace('https://efa-matches-safety-security.netlify.app/login')}
+        onLogout={() => navigate('/login')}
         onNotificationClick={handleNotificationClick}
         onProfileSaved={(profile) => setUserProfile((current: any) => ({ ...current, ...profile }))}
       />

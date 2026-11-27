@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Navigate } from 'react-router-dom';
 import { getCurrentUser } from '../lib/supabase';
 import type { JSX } from 'react';
 
@@ -15,8 +16,7 @@ export default function ProtectedRoute({ children }: { children: JSX.Element }) 
 
   if (!checked) return null;
   if (!user) {
-    window.location.replace('https://efa-matches-safety-security.netlify.app/login');
-    return null;
+    return <Navigate to="/login" replace />;
   }
   return children;
 }

@@ -232,10 +232,7 @@ export default function SettingsPage() {
   useEffect(() => {
     const loadProfile = async () => {
       const user = await getCurrentUser();
-      if (!user) {
-        window.location.replace('https://efa-matches-safety-security.netlify.app/login');
-        return;
-      }
+      if (!user) { navigate('/login', { replace: true }); return; }
       const { data: profile } = await db.from('users').select('full_name, role, region').eq('id', user.id).maybeSingle();
       if (profile?.role !== 'admin') { navigate('/dashboard', { replace: true }); return; }
       setCurrentUser(user); setUserProfile(profile); setRecords(readStoredRecords());
@@ -310,7 +307,7 @@ export default function SettingsPage() {
   if (loading || !currentUser || !userProfile) return null;
   return (
     <div className="flex min-h-screen w-screen flex-col bg-slate-50">
-      <DashboardHeader userId={currentUser.id} userName={userProfile.full_name || currentUser.email?.split('@')[0] || 'Admin'} userEmail={currentUser.email || 'No email'} userRole={userProfile.role} userRegion={userProfile.region || ''} notifications={[]} onLogout={() => window.location.replace('https://efa-matches-safety-security.netlify.app/login')} />
+      <DashboardHeader userId={currentUser.id} userName={userProfile.full_name || currentUser.email?.split('@')[0] || 'Admin'} userEmail={currentUser.email || 'No email'} userRole={userProfile.role} userRegion={userProfile.region || ''} notifications={[]} onLogout={() => navigate('/login')} />
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
         <button type="button" onClick={() => navigate('/dashboard')} className="mb-7 inline-flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-medium text-slate-500 transition hover:bg-white hover:text-slate-900"><ArrowLeft size={16} />Back to dashboard</button>
         <header className="mb-6">
