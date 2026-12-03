@@ -1,12 +1,5 @@
-import {
-  ArrowDown,
-  ArrowRight,
-  ArrowUpRight,
-  FileText,
-  ShieldCheck,
-  Siren,
-  Workflow,
-} from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, FileText, Menu, ShieldCheck, Siren, Workflow, X, } from 'lucide-react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 const portals = [
@@ -37,12 +30,15 @@ const portals = [
 ];
 
 export default function LandingPage() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
   return (
     <div className="landing-page min-h-screen bg-white! text-slate-900">
 
       {/* HEADER */}
       <header className="sticky top-0 z-50 border-b border-white/10 bg-[#071426]/95 backdrop-blur-xl!">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          <div className="flex items-center justify-between py-4">
 
           <a
             href="#home"
@@ -58,19 +54,26 @@ export default function LandingPage() {
             INTERMOBS
           </a>
 
-          <nav className="flex items-center gap-5 text-sm sm:gap-8">
+          <nav className="hidden items-center gap-5 text-sm sm:flex sm:gap-8">
             <a
               href="#portals"
-              className="hidden text-slate-300 no-underline transition hover:text-white sm:block"
+              className="text-slate-300 no-underline transition hover:text-white"
             >
               Portals
             </a>
 
             <a
               href="#about"
-              className="hidden text-slate-300 no-underline transition hover:text-white sm:block"
+              className="text-slate-300 no-underline transition hover:text-white"
             >
               About
+            </a>
+
+            <a
+              href="#contact"
+              className="text-slate-300 no-underline transition hover:text-white"
+            >
+              Contact
             </a>
 
             <Link
@@ -81,15 +84,51 @@ export default function LandingPage() {
               <ArrowUpRight size={15} />
             </Link>
           </nav>
+
+          <button
+            type="button"
+            className="inline-flex items-center justify-center rounded-lg border border-white/15 p-2 text-white transition hover:bg-white/10 sm:hidden"
+            aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setIsMenuOpen((open) => !open)}
+          >
+            {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+          </div>
+
+          <nav id="mobile-navigation" className={`${isMenuOpen ? 'block' : 'hidden'} border-t border-white/10 py-3 text-sm sm:hidden`}
+            aria-label="Mobile navigation"
+          >
+            <a href="#portals" onClick={() => setIsMenuOpen(false)}
+              className="block rounded-lg px-3 py-3 text-slate-300 no-underline transition hover:bg-white/5 hover:text-white"
+            >
+              Portals
+            </a>
+            <a href="#about" onClick={() => setIsMenuOpen(false)}
+              className="block rounded-lg px-3 py-3 text-slate-300 no-underline transition hover:bg-white/5 hover:text-white"
+            >
+              About
+            </a>
+            <a href="#contact" onClick={() => setIsMenuOpen(false)}
+              className="block rounded-lg px-3 py-3 text-slate-300 no-underline transition hover:bg-white/5 hover:text-white"
+            >
+              Contact
+            </a>
+            <Link to="/login" onClick={() => setIsMenuOpen(false)}
+              className="block rounded-lg px-3 py-3 text-slate-300 no-underline transition hover:bg-white/5 hover:text-white"
+            >
+              Log in
+            </Link>
+          </nav>
         </div>
       </header>
 
       <main id="home">
-
         {/* HERO */}
-        <section className="relative isolate overflow-hidden bg-[#071426]">
-          <div className="pointer-events-none absolute -left-40 top-0 size-[500px] rounded-full bg-blue-600/15 blur-[120px]" />
-          <div className="pointer-events-none absolute -right-40 bottom-0 size-[500px] rounded-full bg-cyan-500/10 blur-[120px]" />
+        <section className="relative isolate overflow-hidden bg-[#071426]!">
+          <div className="pointer-events-none absolute -left-40 top-0 size-[500px] rounded-full bg-blue-600/15! blur-[120px]" />
+          <div className="pointer-events-none absolute -right-40 bottom-0 size-[500px] rounded-full bg-cyan-500/10! blur-[120px]" />
 
           <div className="relative mx-auto grid max-w-7xl items-center gap-16 px-6 py-24 md:grid-cols-2 md:py-32 lg:px-10">
 
@@ -282,6 +321,43 @@ export default function LandingPage() {
               </Link>
             </div>
 
+          </div>
+        </section>
+
+        {/* CONTACT */}
+        <section
+          id="contact"
+          className="scroll-mt-24 bg-[#f8fafc] px-6 py-16 lg:px-10 lg:py-20"
+          aria-labelledby="contact-heading"
+        >
+          <div className="mx-auto grid max-w-7xl gap-10 rounded-3xl border border-slate-200 bg-white p-8 md:grid-cols-[1fr_1.4fr] md:items-center md:p-12">
+            <div>
+              <p className="text-xs font-bold tracking-[0.2em] text-blue-700">
+                CONTACT
+              </p>
+
+              <h2
+                id="contact-heading"
+                className="mt-4 text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl"
+              >
+                Get in touch.
+              </h2>
+            </div>
+
+            <div>
+              <p className="text-sm leading-8 text-slate-600">
+                Have a question about Intermobs? Send us an email and we’ll be
+                happy to help.
+              </p>
+
+              <a
+                href="mailto:intermobsinc@gmail.com"
+                className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-blue-700 no-underline transition hover:text-blue-900"
+              >
+                intermobsinc@gmail.com
+                <ArrowUpRight size={16} />
+              </a>
+            </div>
           </div>
         </section>
 
