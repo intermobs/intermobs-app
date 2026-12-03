@@ -12,6 +12,7 @@ import IncidentReport from './pages/IncidentReport';
 import MatchDayReport from './pages/MatchDayReport';
 import MatchOverview from './pages/MatchOverview';
 import SettingsPage from './pages/SettingsPage';
+import LandingPage from './pages/LandingPage';
 
 function SplashScreen() {
   return (
