@@ -51,7 +51,8 @@ function App() {
         {/* Modern Header */}
         <main className="flex-grow">
           <Routes>
-            <Route path="/" element={<Login />} />
+            <Route path="/landing" element={<LandingPage />} />
+            <Route path="/" element={<LandingPage />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
             <Route path="/reset-password" element={<ResetPassword />} />
