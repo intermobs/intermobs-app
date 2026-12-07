@@ -1,31 +1,39 @@
-import { ArrowDown, ArrowRight, ArrowUpRight, FileText, Menu, ShieldCheck, Siren, Workflow, X, } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, Menu, ShieldCheck, X } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 const portals = [
   {
-    name: 'Safety & Security',
+    name: 'EFA Safety & Security Report',
     description:
-      'A central space for event safety operations and team coordination.',
-    icon: ShieldCheck,
+      'A match day reporting portal for safety and security officers under the EFA Safety, Security and Safeguarding Office.',
+    logo: '/efa_logo.png',
+    logoAlt: 'EFA logo',
+    href: 'https://efa-matches-safety-security.netlify.app',
   },
   {
-    name: 'Matchday Operations',
+    name: 'Matidix Portal',
     description:
-      'Tools and information to keep matchday teams prepared and connected.',
-    icon: Workflow,
+      'A portal for managing and tracking Matidix operations and resources.',
+    logo: '/inter_logo.png',
+    logoAlt: 'Intermobs logo',
+    href: 'https://www.intermobs.org',
   },
   {
-    name: 'Incident Reporting',
+    name: 'Tillymans Fitness',
     description:
-      'Record incidents and keep essential updates clear and accessible.',
-    icon: Siren,
+      'A platform for fitness tracking and health management.',
+    logo: '/inter_logo.png',
+    logoAlt: 'Intermobs logo',
+    href: 'https://www.intermobs.org',
   },
   {
-    name: 'Reports & Insights',
+    name: 'Zorr',
     description:
-      'Operational reports to help teams understand what is happening.',
-    icon: FileText,
+      'Whatever you want to do, Zorr is the portal for you. A platform for managing and tracking your operations and resources.',
+    logo: '/inter_logo.png',
+    logoAlt: 'Intermobs logo',
+    href: 'https://www.intermobs.org',
   },
 ];
 
@@ -238,45 +246,48 @@ export default function LandingPage() {
 
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
 
-              {portals.map(({ name, description, icon: Icon }, index) => (
+              {portals.map(({ name, description, logo, logoAlt, href }, index) => (
 
                 <article
                   key={name}
-                  className="group flex min-h-64 flex-col rounded-2xl border border-slate-200/80 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl hover:shadow-slate-200/60"
+                  className="group flex min-h-72 flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm shadow-slate-900/[0.02] transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl hover:shadow-slate-200/60"
                 >
 
-                  <div className="mb-7 flex items-center justify-between">
-
-                    <span className="grid size-12 place-items-center rounded-xl bg-blue-50 text-blue-700 transition group-hover:bg-blue-700 group-hover:text-white">
-                      <Icon size={22} strokeWidth={1.8} />
+                  <div className="mb-6 flex items-start justify-between">
+                    <span className="grid size-16 place-items-center rounded-2xl border border-slate-100 bg-slate-50 p-2 transition group-hover:border-blue-100 group-hover:bg-blue-50">
+                      <img
+                        src={logo}
+                        alt={logoAlt}
+                        className="size-full object-contain"
+                      />
                     </span>
-
-                    <span className="text-xs font-semibold text-slate-300">
+                    <span className="rounded-full bg-slate-50 px-2.5 py-1 text-[10px] font-bold tracking-[0.12em] text-slate-400">
                       0{index + 1}
                     </span>
-
                   </div>
 
-                  <h3 className="text-base font-bold text-slate-900">
+                  <h3 className="text-base font-bold leading-6 text-slate-900">
                     {name}
                   </h3>
 
-                  <p className="mt-3 flex-1 text-sm leading-7 text-slate-500">
+                  <p className="mt-2 flex-1 text-sm leading-6 text-slate-500">
                     {description}
                   </p>
 
-                  <a
-                    href="https://www.intermobs.org"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-6 inline-flex w-fit items-center gap-2 text-sm font-semibold text-blue-700 no-underline transition hover:text-blue-900"
-                  >
-                    Visit portal
-                    <ArrowUpRight
-                      size={16}
-                      className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    />
-                  </a>
+                  <div className="mt-5 border-t border-slate-100 pt-4">
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-blue-700 no-underline transition hover:text-blue-900 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700"
+                    >
+                      Visit portal
+                      <ArrowUpRight
+                        size={16}
+                        className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      />
+                    </a>
+                  </div>
 
                 </article>
 
@@ -351,10 +362,10 @@ export default function LandingPage() {
               </p>
 
               <a
-                href="mailto:intermobsinc@gmail.com"
+                href="mailto:info@intermobs.org"
                 className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-blue-700 no-underline transition hover:text-blue-900"
               >
-                intermobsinc@gmail.com
+                info@intermobs.org
                 <ArrowUpRight size={16} />
               </a>
             </div>
