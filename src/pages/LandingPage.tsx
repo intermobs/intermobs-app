@@ -12,20 +12,20 @@ const portals = [
     href: 'https://efa-matches-safety-security.netlify.app',
   },
   {
-    name: 'Matidix Portal',
+    name: 'e-Sigwaca',
     description:
-      'A portal for managing and tracking Matidix operations and resources.',
-    logo: '/inter_logo.png',
-    logoAlt: 'Intermobs logo',
-    href: 'https://www.intermobs.org',
+      'Eswatini Football Association online portal.',
+    logo: '/efa_logo.png',
+    logoAlt: 'EFA logo',
+    href: 'https://www.efaonline.org.sz',
   },
   {
-    name: 'Tillymans Fitness',
+    name: 'EFA Website',
     description:
-      'A platform for fitness tracking and health management.',
+      'Eswatini Football Association website for info, updates, news and everything football.',
     logo: '/inter_logo.png',
     logoAlt: 'Intermobs logo',
-    href: 'https://www.intermobs.org',
+    href: 'https://www.nfas.org.sz',
   },
   {
     name: 'Zorr',
